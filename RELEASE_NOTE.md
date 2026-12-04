@@ -6,9 +6,10 @@ This file summarizes public cmdlet, CLI, configuration, and migration changes fo
 ## [Unreleased]
 
 ### Added
-- No public API or workflow changes in this release. Internal maintenance only.
 
 ### Changed
+
+- KeepAChangelog 1.0.0 is the first stable release. From this version on, breaking changes to the public cmdlets and their parameters ship only in a new major version. No cmdlet behavior changed, and no migration is needed from `0.4.1`.
 
 ### Deprecated
 

@@ -22,6 +22,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Removed
 
 - Removed the unused screenshots under `docs/_review/` from the GitHub Pages source.
+- Removed `docs/schema/`, a copy of the NovaModuleTools `project.json` schema that the build wrote into the GitHub Pages source, and ignored the folder so builds do not add it again.
 
 ### Fixed
 
