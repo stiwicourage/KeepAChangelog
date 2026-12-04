@@ -9,17 +9,23 @@ This file summarizes public cmdlet, CLI, configuration, and migration changes fo
 
 ### Changed
 
-- KeepAChangelog 1.0.0 is the first stable release. From this version on, breaking changes to the public cmdlets and their parameters ship only in a new major version. No migration is needed from `0.4.1`.
-
 ### Deprecated
 
 ### Removed
 
 ### Fixed
 
-- `Test-KeepAChangelogFile` now reports an empty or whitespace-only changelog as invalid with one clear error that suggests `Initialize-KeepAChangelogFile`, and `Move-UnreleasedChangelog` stops with the same message, instead of both writing several parameter-binding errors that name internal functions.
-
 ### Security
+
+## [1.0.0] - 2026-12-04
+
+### Changed
+
+- KeepAChangelog 1.0.0 is the first stable release. From this version on, breaking changes to the public cmdlets and their parameters ship only in a new major version. No migration is needed from `0.4.1`.
+
+### Fixed
+
+- `Test-KeepAChangelogFile` now reports an empty or whitespace-only changelog as invalid with one clear error that suggests `Initialize-KeepAChangelogFile`, and `Move-UnreleasedChangelog` stops with the same message, instead of both writing several parameter-binding errors that name internal functions.
 
 ## [0.4.1] - 2026-11-22
 
@@ -102,7 +108,8 @@ This file summarizes public cmdlet, CLI, configuration, and migration changes fo
 - Created command `Initialize-KeepAChangelogFile`, allowed without `-PreviousReleaseReference`, and documented `main` and `develop` as valid previous refs.
 - Created command `Move-UnreleasedChangelog`, `-Version` is required release input, and `-Date` is optional with `yyyy-MM-dd` validation.
 
-[Unreleased]: https://github.com/stiwicourage/KeepAChangelog/compare/0.4.1...HEAD
+[Unreleased]: https://github.com/stiwicourage/KeepAChangelog/compare/1.0.0...HEAD
+[1.0.0]: https://github.com/stiwicourage/KeepAChangelog/compare/0.4.1...1.0.0
 [0.4.1]: https://github.com/stiwicourage/KeepAChangelog/compare/0.4.0...0.4.1
 [0.4.0]: https://github.com/stiwicourage/KeepAChangelog/compare/0.3.0...0.4.0
 [0.3.0]: https://github.com/stiwicourage/KeepAChangelog/compare/0.2.5...0.3.0

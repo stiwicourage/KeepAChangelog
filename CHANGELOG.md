@@ -8,6 +8,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+### Changed
+
+### Deprecated
+
+### Removed
+
+### Fixed
+
+### Security
+
+## [1.0.0] - 2026-12-04
+
+### Added
+
 - Documented in `README.md` how maintainers withdraw a faulty release: unlist the version on the PowerShell Gallery, mark the GitHub release and the `CHANGELOG.md` and `RELEASE_NOTE.md` headings as `[YANKED]`, and ship the fix as a new version.
 
 ### Changed
@@ -16,8 +30,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `run.ps1` is now tracked, so a fresh clone has the full local quality loop that `README.md` and `CONTRIBUTING.md` describe.
 - `run.ps1` now runs the Pester unit tests and the coverage check with `Invoke-NovaTest` before `Test-NovaBuild`, so the local quality loop runs the same tests as CI.
 - `README.md` now loads the Keep a Changelog logo from `docs/assets/images/keep-a-changelog-logo.svg` in this repository instead of an external CloudFront URL, and its tagline no longer carries a "™" mark that the Keep a Changelog 1.1.0 site does not use.
-
-### Deprecated
 
 ### Removed
 
@@ -32,8 +44,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Fixed the build and test commands in `README.md` and `CONTRIBUTING.md`: `Invoke-NovaTest` (`nova test`) runs the unit tests, `Test-NovaBuild` (`nova test --build`) runs only build-validation integration tests, and the nonexistent `Test-NovaBuild -Build` parameter is no longer documented.
 - `README.md` release and rollback examples no longer name a specific version, so they stay correct after each release.
 - `Test-KeepAChangelogFile` now reports an empty or whitespace-only changelog as invalid with one clear error that suggests `Initialize-KeepAChangelogFile`, and `Move-UnreleasedChangelog` stops with the same message, instead of both writing several parameter-binding errors that name internal functions. The `Test-KeepAChangelogFile` help documents the message.
-
-### Security
 
 ## [0.4.1] - 2026-11-22
 
@@ -135,7 +145,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Created command `Initialize-KeepAChangelogFile`, allowed without `-PreviousReleaseReference`, and documented `main` and `develop` as valid previous refs.
 - Created command `Move-UnreleasedChangelog`, `-Version` is required release input, and `-Date` is optional with `yyyy-MM-dd` validation.
 
-[Unreleased]: https://github.com/stiwicourage/KeepAChangelog/compare/0.4.1...HEAD
+[Unreleased]: https://github.com/stiwicourage/KeepAChangelog/compare/1.0.0...HEAD
+[1.0.0]: https://github.com/stiwicourage/KeepAChangelog/compare/0.4.1...1.0.0
 [0.4.1]: https://github.com/stiwicourage/KeepAChangelog/compare/0.4.0...0.4.1
 [0.4.0]: https://github.com/stiwicourage/KeepAChangelog/compare/0.3.0...0.4.0
 [0.3.0]: https://github.com/stiwicourage/KeepAChangelog/compare/0.2.5...0.3.0
