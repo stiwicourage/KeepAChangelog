@@ -31,7 +31,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Renamed `.github/prompts/markdown.promt.md` to `markdown.prompt.md`.
 - Fixed the build and test commands in `README.md` and `CONTRIBUTING.md`: `Invoke-NovaTest` (`nova test`) runs the unit tests, `Test-NovaBuild` (`nova test --build`) runs only build-validation integration tests, and the nonexistent `Test-NovaBuild -Build` parameter is no longer documented.
 - `README.md` release and rollback examples no longer name a specific version, so they stay correct after each release.
-- `Test-KeepAChangelogFile` now reports an empty or whitespace-only changelog as invalid with one clear error that suggests `Initialize-KeepAChangelogFile`, and `Move-UnreleasedChangelog` stops with the same message, instead of both writing several parameter-binding errors that name internal functions.
+- `Test-KeepAChangelogFile` now reports an empty or whitespace-only changelog as invalid with one clear error that suggests `Initialize-KeepAChangelogFile`, and `Move-UnreleasedChangelog` stops with the same message, instead of both writing several parameter-binding errors that name internal functions. The `Test-KeepAChangelogFile` help documents the message.
 
 ### Security
 

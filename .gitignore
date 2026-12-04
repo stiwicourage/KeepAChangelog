@@ -14,3 +14,6 @@ reload.ps1
 
 # NovaModuleTools copies its own project.json schema here on every build
 /docs/schema/
+
+# Local VS Code editor settings
+/.vscode/
