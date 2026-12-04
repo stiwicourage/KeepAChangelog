@@ -139,6 +139,7 @@ function Resolve-KeepAChangelogReleaseData {
     [CmdletBinding()]
     param(
         [Parameter(Mandatory)]
+        [AllowEmptyString()]
         [string]$Text,
 
         [Parameter(Mandatory)]

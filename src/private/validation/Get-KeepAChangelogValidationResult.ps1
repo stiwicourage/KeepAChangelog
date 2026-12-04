@@ -2,8 +2,13 @@ function Get-KeepAChangelogValidationResult {
     [CmdletBinding()]
     param(
         [Parameter(Mandatory)]
+        [AllowEmptyString()]
         [string]$Text
     )
+
+    if ([string]::IsNullOrWhiteSpace($Text)) {
+        return Get-KeepAChangelogEmptyValidationResult
+    }
 
     $errorList = [System.Collections.Generic.List[string]]::new()
     $parts = Split-KeepAChangelogText -Text $Text
@@ -34,5 +39,19 @@ function Get-KeepAChangelogValidationResult {
         UnreleasedTargetReference   = $unreleasedCompareLinkData.UnreleasedTargetReference
         PreviousReleaseReference    = $unreleasedCompareLinkData.PreviousReleaseReference
         ReleaseVersions             = @($releaseVersionList.ToArray())
+    }
+}
+
+function Get-KeepAChangelogEmptyValidationResult {
+    [CmdletBinding()]
+    param()
+
+    return [pscustomobject]@{
+        IsValid                     = $false
+        Errors                      = @('CHANGELOG.md is empty. Run Initialize-KeepAChangelogFile to create a Keep a Changelog file.')
+        UnreleasedCompareLinkPrefix = $null
+        UnreleasedTargetReference   = $null
+        PreviousReleaseReference    = $null
+        ReleaseVersions             = @()
     }
 }

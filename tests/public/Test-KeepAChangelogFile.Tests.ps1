@@ -287,6 +287,32 @@ $footer
         $errorMessage | Should -Be 'Could not find ## [Unreleased] section in CHANGELOG.md.'
     }
 
+    It 'reports an <Name> file as invalid without writing errors' -ForEach @(
+        @{ Name = 'empty'; Content = '' }
+        @{ Name = 'whitespace-only'; Content = "`n  `n" }
+    ) {
+        $path = Join-Path $TestDrive 'CHANGELOG.md'
+        Set-Content -LiteralPath $path -Value $Content -Encoding utf8 -NoNewline
+
+        $result = Test-KeepAChangelogFile -Path $path -ErrorVariable commandErrors
+
+        $commandErrors | Should -HaveCount 0
+        $result.IsValid | Should -BeFalse
+        $result.Errors | Should -Be @(
+            'CHANGELOG.md is empty. Run Initialize-KeepAChangelogFile to create a Keep a Changelog file.'
+        )
+        $result.Path | Should -Be $path
+    }
+
+    It 'throws one actionable error for an empty file when ThrowOnError is used' {
+        $path = Join-Path $TestDrive 'CHANGELOG.md'
+        Set-Content -LiteralPath $path -Value '' -Encoding utf8 -NoNewline
+
+        {
+            Test-KeepAChangelogFile -Path $path -ThrowOnError
+        } | Should -Throw 'CHANGELOG.md is empty. Run Initialize-KeepAChangelogFile to create a Keep a Changelog file.'
+    }
+
     It 'throws when the target file is missing' {
         $path = Join-Path $TestDrive 'missing.md'
 

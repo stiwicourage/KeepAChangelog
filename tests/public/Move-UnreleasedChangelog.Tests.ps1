@@ -583,6 +583,28 @@ $footer
         } | Should -Throw "Could not find CHANGELOG file at '$path'."
     }
 
+    It 'throws one actionable error for an <Name> file and leaves it unchanged' -ForEach @(
+        @{ Name = 'empty'; Content = '' }
+        @{ Name = 'whitespace-only'; Content = "`n  `n" }
+    ) {
+        $path = Join-Path $TestDrive 'CHANGELOG.md'
+        Set-Content -LiteralPath $path -Value $Content -Encoding utf8 -NoNewline
+        $caughtMessage = $null
+
+        $streamedErrors = @(
+            try {
+                Move-UnreleasedChangelog -Path $path -Version '1.0.0' -Date '2026-12-04' 2>&1
+            }
+            catch {
+                $caughtMessage = $_.Exception.Message
+            }
+        ) | Where-Object { $_ -is [System.Management.Automation.ErrorRecord] }
+
+        $streamedErrors | Should -HaveCount 0
+        $caughtMessage | Should -Be 'CHANGELOG.md is not valid. CHANGELOG.md is empty. Run Initialize-KeepAChangelogFile to create a Keep a Changelog file.'
+        [System.IO.File]::ReadAllText($path) | Should -Be $Content
+    }
+
     It 'returns preview data without writing changes when WhatIf is used' {
         $path = Join-Path $TestDrive 'CHANGELOG.md'
 

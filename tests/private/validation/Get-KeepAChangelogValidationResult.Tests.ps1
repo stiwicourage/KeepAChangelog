@@ -11,6 +11,21 @@ BeforeAll {
 }
 
 Describe 'Get-KeepAChangelogValidationResult' {
+    It 'reports an <Name> changelog with one actionable error' -ForEach @(
+        @{ Name = 'empty'; Text = '' }
+        @{ Name = 'whitespace-only'; Text = "`n  `r`n`t`n" }
+    ) {
+        $result = Get-KeepAChangelogValidationResult -Text $Text
+
+        $result.IsValid | Should -BeFalse
+        $result.Errors | Should -Be @(
+            'CHANGELOG.md is empty. Run Initialize-KeepAChangelogFile to create a Keep a Changelog file.'
+        )
+        $result.ReleaseVersions | Should -HaveCount 0
+        $result.UnreleasedCompareLinkPrefix | Should -BeNullOrEmpty
+        $result.PreviousReleaseReference | Should -BeNullOrEmpty
+    }
+
     It 'returns the actionable Unreleased error for a near-match heading' {
         $result = Get-KeepAChangelogValidationResult -Text @'
 # Changelog
