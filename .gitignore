@@ -6,7 +6,6 @@ node_modules/
 # CI/local test artifacts
 artifacts/
 dist/
-run.ps1
 reload.ps1
 .tmp-nova-bin/
 /*plan*.md

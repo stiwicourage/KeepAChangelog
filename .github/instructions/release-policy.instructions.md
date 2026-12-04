@@ -12,6 +12,8 @@ Use this file when changing versioning, changelog handling, package metadata, pu
 
 - Follow Semantic Versioning intent.
 - Treat `CHANGELOG.md` as the exhaustive release history.
+- Do not add `CHANGELOG.md` or `RELEASE_NOTE.md` entries for Dependabot `powershell-ci` version bumps; they count as
+  internal maintenance.
 - Treat `RELEASE_NOTE.md` as the interface-focused summary for public cmdlet, CLI, configuration, and migration changes.
 - Keep `## [Unreleased]` valid and readable.
 - Use only the official Keep a Changelog section types in both files: `Added`, `Changed`, `Deprecated`, `Removed`,
@@ -29,7 +31,8 @@ Use this file when changing versioning, changelog handling, package metadata, pu
 - `Publish.yml` owns the release/publish flow by calling the pinned `stiwicourage/powershell-ci` `publish.yml`.
 - The shared publisher promotes `## [Unreleased]` in both `CHANGELOG.md` and `RELEASE_NOTE.md` with the release version and date, and uses the released `RELEASE_NOTE.md` section as the GitHub release text.
 - `main` handles stable release commit/tag flow and prepares `develop` for the next prerelease.
-- `develop` handles prerelease publish and next-prerelease bump flow.
+- `develop` handles prerelease publish and next-prerelease bump flow, but only when a maintainer runs `Publish.yml`
+  manually on `develop`; pushes to `develop` never publish.
 - Do not change branch mutation behavior, tag creation, or publish steps without reading the caller workflows and the `powershell-ci` reusable workflows and actions they call first.
 
 ## Documentation rules

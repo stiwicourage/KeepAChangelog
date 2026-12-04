@@ -1,7 +1,7 @@
 {
   "ProjectName": "KeepAChangelog",
   "Description": "PowerShell helpers for creating, validating, and releasing Keep a Changelog files.",
-  "Version": "0.4.2-preview",
+  "Version": "1.0.0",
   "Preamble": [
     "Set-StrictMode -Version Latest"
   ],

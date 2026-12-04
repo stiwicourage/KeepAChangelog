@@ -6,6 +6,7 @@ This file summarizes public cmdlet, CLI, configuration, and migration changes fo
 ## [Unreleased]
 
 ### Added
+- No public API or workflow changes in this release. Internal maintenance only.
 
 ### Changed
 
@@ -18,6 +19,10 @@ This file summarizes public cmdlet, CLI, configuration, and migration changes fo
 ### Security
 
 ## [0.4.1] - 2026-11-22
+
+### Fixed
+
+- Corrected the `0.2.2`, `0.2.3`, and `0.2.4` release notes so each fix is listed only under the release that shipped it.
 
 ## [0.4.0] - 2026-11-22
 

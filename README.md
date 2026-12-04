@@ -1,8 +1,8 @@
-# <img src="https://d3vv6lp55qjaqc.cloudfront.net/items/1L1w0v431V0d1K410f3Y/keepAChangelog-logo-dark.svg" height=150 alt="KeepAChangelog" />
+# <img src="./docs/assets/images/keep-a-changelog-logo.svg" height=150 alt="KeepAChangelog" />
 
 [![Keep a Changelog][changelog-badge]][changelog] [![PowerShell Gallery Version][version-badge]][powershellgallery]
 
-Don’t let your friends dump git logs into changelogs™
+Don’t let your friends dump git logs into changelogs.
 
 # KeepAChangelog maintainer guide
 
@@ -194,7 +194,7 @@ If a file drops below `10.0`, treat that as release-blocking work for the `1.0.0
 | Workflow | Trigger | Purpose |
 | --- | --- | --- |
 | `Run Tests` (`.github/workflows/Tests.yml`) | pushes except `main`, PRs to `main` and `develop`, schedule, manual dispatch | Calls `powershell-ci` `tests.yml`: analyzer, build, test, coverage, `CHANGELOG.md` and `RELEASE_NOTE.md` validation, CodeScene coverage gates, and CodeScene analysis |
-| `Publish Module` (`.github/workflows/Publish.yml`) | pushes to `main`, manual dispatch | Calls `powershell-ci` `publish.yml`: stable release, changelog and release-note promotion, release tag, GitHub release, and prerelease-prep commits |
+| `Publish Module` (`.github/workflows/Publish.yml`) | pushes to `main`, manual dispatch | Calls `powershell-ci` `publish.yml`: stable release on `main` (changelog and release-note promotion, release tag, GitHub release, and prerelease-prep commit to `develop`), or a prerelease when dispatched manually on `develop` |
 | `Security` (`.github/workflows/Security.yml`) | pushes to `develop`, PRs to `develop`, weekly schedule | Calls `powershell-ci` CodeQL, PSScriptAnalyzer SARIF, and PR-only dependency review |
 
 ## Release and branch workflow
@@ -216,7 +216,24 @@ Post-release follow-up:
 - release automation commits no longer use `[skip ci]`
 - the workflow ignores its own `chore(release): ...` commit on `main` to avoid self-trigger loops
 
-Manual dispatch is available when maintainers need to re-run the publish flow intentionally.
+Prerelease path:
+
+- prereleases are published manually; pushes to `develop` never publish
+- run the `Publish Module` workflow with manual dispatch on `develop`, for example `gh workflow run Publish.yml --ref develop`
+- the workflow publishes the current prerelease version from `project.json`, such as `0.4.2-preview`, to the PowerShell Gallery
+- the workflow then commits the next prerelease version to `develop`
+- `CHANGELOG.md` and `RELEASE_NOTE.md` keep their `## [Unreleased]` sections; they are promoted only by the stable release
+
+Manual dispatch on `main` is available when maintainers need to re-run the stable publish flow intentionally.
+
+### Withdrawing a faulty release
+
+A published version cannot be rolled back or replaced. The PowerShell Gallery does not accept the same version twice, so a faulty release is withdrawn (yanked) and the fix ships under a new version.
+
+1. **Unlist the version on the PowerShell Gallery.** Sign in to the [KeepAChangelog package page](https://www.powershellgallery.com/packages/KeepAChangelog/), open the faulty version, choose **Manage Package**, and clear **List in search results**. The version disappears from search, the version list, and `Find-Module`/`Install-Module` without `-RequiredVersion`. Users who request that exact version can still install it, so the remaining steps tell them not to.
+2. **Mark the GitHub release as yanked.** Run `gh release edit <version> --title "<version> [YANKED]"` and add a line to the release text that says why the version was withdrawn and which version to use instead. If the yanked version was marked as latest, run `gh release edit <previous-version> --latest`.
+3. **Mark the version as yanked in `CHANGELOG.md` and `RELEASE_NOTE.md`.** On `develop`, append ` [YANKED]` to the release heading in both files, for example `## [0.4.2] - 2026-12-04 [YANKED]`. Keep the section content and its footer link. `Test-KeepAChangelogFile` accepts this heading, and `Move-UnreleasedChangelog` still builds the next compare link from the yanked version.
+4. **Ship the fix as a new version.** Add the fix under `## [Unreleased]` in the same change set as the yank markers, then release it through the normal `develop` → `main` flow. A merge to `main` always publishes, so do not merge the yank markers to `main` on their own.
 
 ## Public module surface
 
@@ -245,6 +262,7 @@ For changelog entries:
 - keep the `Keep a Changelog` structure
 - write for humans first
 - treat `Unreleased` as the source section for the next release
+- do not add entries for Dependabot `powershell-ci` version bumps; they count as internal maintenance
 
 ## Security and contribution handling
 

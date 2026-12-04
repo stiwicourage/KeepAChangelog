@@ -11,7 +11,7 @@ Security updates are provided for the latest two stable release lines only.
 
 ## Reporting a Vulnerability
 
-If you discover a security vulnerability in NovaModuleTools, please report it privately and do **not** open a public issue.
+If you discover a security vulnerability in KeepAChangelog, please report it privately and do **not** open a public issue.
 
 ### Preferred reporting method
 
