@@ -6,9 +6,14 @@ node_modules/
 # CI/local test artifacts
 artifacts/
 dist/
-run.ps1
 reload.ps1
 .tmp-nova-bin/
 /*plan*.md
 /summary.md
 /coverage.xml
+
+# NovaModuleTools copies its own project.json schema here on every build
+/docs/schema/
+
+# Local VS Code editor settings
+/.vscode/

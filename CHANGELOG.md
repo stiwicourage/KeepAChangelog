@@ -8,17 +8,39 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- Documented in `README.md` how maintainers withdraw a faulty release: unlist the version on the PowerShell Gallery, mark the GitHub release and the `CHANGELOG.md` and `RELEASE_NOTE.md` headings as `[YANKED]`, and ship the fix as a new version.
+
 ### Changed
+
+- Documented that prereleases are published only when a maintainer runs the `Publish Module` workflow manually on `develop`, and that Dependabot `powershell-ci` version bumps do not get changelog or release-note entries.
+- `run.ps1` is now tracked, so a fresh clone has the full local quality loop that `README.md` and `CONTRIBUTING.md` describe.
+- `run.ps1` now runs the Pester unit tests and the coverage check with `Invoke-NovaTest` before `Test-NovaBuild`, so the local quality loop runs the same tests as CI.
+- `README.md` now loads the Keep a Changelog logo from `docs/assets/images/keep-a-changelog-logo.svg` in this repository instead of an external CloudFront URL, and its tagline no longer carries a "™" mark that the Keep a Changelog 1.1.0 site does not use.
 
 ### Deprecated
 
 ### Removed
 
+- Removed the unused screenshots under `docs/_review/` from the GitHub Pages source.
+- Removed `docs/schema/`, a copy of the NovaModuleTools `project.json` schema that the build wrote into the GitHub Pages source, and ignored the folder so builds do not add it again.
+
 ### Fixed
+
+- Fixed `SECURITY.md` so it names KeepAChangelog instead of NovaModuleTools.
+- Fixed `CONTRIBUTING.md` so it no longer references text-formatting scripts and tests that do not exist, states that `PSAvoidUsingWriteHost` is the only excluded PSScriptAnalyzer rule, and names PowerShell 7.4 as the compatibility target.
+- Renamed `.github/prompts/markdown.promt.md` to `markdown.prompt.md`.
+- Fixed the build and test commands in `README.md` and `CONTRIBUTING.md`: `Invoke-NovaTest` (`nova test`) runs the unit tests, `Test-NovaBuild` (`nova test --build`) runs only build-validation integration tests, and the nonexistent `Test-NovaBuild -Build` parameter is no longer documented.
+- `README.md` release and rollback examples no longer name a specific version, so they stay correct after each release.
+- `Test-KeepAChangelogFile` now reports an empty or whitespace-only changelog as invalid with one clear error that suggests `Initialize-KeepAChangelogFile`, and `Move-UnreleasedChangelog` stops with the same message, instead of both writing several parameter-binding errors that name internal functions. The `Test-KeepAChangelogFile` help documents the message.
 
 ### Security
 
 ## [0.4.1] - 2026-11-22
+
+### Fixed
+
+- Corrected the `0.2.2`, `0.2.3`, and `0.2.4` sections in `CHANGELOG.md` and `RELEASE_NOTE.md` so each fix is listed only under the release that shipped it, and added the missing `0.2.3` entry about the renamed internal helpers.
+- Fixed the `0.1.1` footer link in `CHANGELOG.md` and `RELEASE_NOTE.md` so it points to the `0.1.1` release tag instead of a compare link from an internal commit.
 
 ## [0.4.0] - 2026-11-22
 

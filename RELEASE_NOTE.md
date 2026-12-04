@@ -9,15 +9,23 @@ This file summarizes public cmdlet, CLI, configuration, and migration changes fo
 
 ### Changed
 
+- KeepAChangelog 1.0.0 is the first stable release. From this version on, breaking changes to the public cmdlets and their parameters ship only in a new major version. No migration is needed from `0.4.1`.
+
 ### Deprecated
 
 ### Removed
 
 ### Fixed
 
+- `Test-KeepAChangelogFile` now reports an empty or whitespace-only changelog as invalid with one clear error that suggests `Initialize-KeepAChangelogFile`, and `Move-UnreleasedChangelog` stops with the same message, instead of both writing several parameter-binding errors that name internal functions.
+
 ### Security
 
 ## [0.4.1] - 2026-11-22
+
+### Fixed
+
+- Corrected the `0.2.2`, `0.2.3`, and `0.2.4` release notes so each fix is listed only under the release that shipped it.
 
 ## [0.4.0] - 2026-11-22
 

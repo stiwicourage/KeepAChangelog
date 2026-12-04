@@ -33,6 +33,8 @@ PS> Test-KeepAChangelogFile [-Path <string>] [-ThrowOnError] [<CommonParameters>
 - versioned release headings in `## [<version>] - <date>` format
 - duplicate reference-link labels
 
+An empty or whitespace-only file is reported as invalid with the single error `CHANGELOG.md is empty. Run Initialize-KeepAChangelogFile to create a Keep a Changelog file.`
+
 It returns a result object with `IsValid`, `Errors`, and extracted compare-link values.
 
 ## EXAMPLES

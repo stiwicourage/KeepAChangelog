@@ -10,16 +10,16 @@ Before opening a pull request:
 - add or update PlatyPS-compatible help under `docs/KeepAChangelog/en-US/` when public commands or public classes change
 - when you add a new public function, create its matching help file in the same change
 - use Nova commands and `project.json` for build, test, package, and release behavior
-- keep PowerShell code, tests, and examples compatible with `project.json` `Manifest.PowerShellHostVersion`; if the project targets `5.1`, do not add PowerShell 7.x-only features
-- keep local quality checks ordered as ScriptAnalyzer, then `Invoke-NovaBuild`, then `Test-NovaBuild` when your project defines a combined wrapper
-- use `Test-NovaBuild` as the project test entrypoint; do not validate with direct `Invoke-Pester`
+- keep PowerShell code, tests, and examples compatible with PowerShell 7.4, the version set in `project.json` `Manifest.PowerShellHostVersion`
+- run `./run.ps1` for the full local quality loop: it runs `Invoke-NovaBuild`, then `./scripts/build/Invoke-ScriptAnalyzerCI.ps1`, then `Invoke-NovaTest` for the unit tests and coverage, then `Test-NovaBuild` for build-validation integration tests
+- use `Invoke-NovaTest` for unit tests and `Test-NovaBuild` for `*.Integration.Tests.ps1` build-validation tests; do not validate with direct `Invoke-Pester`
 - if the repository quality loop or `Invoke-ScriptAnalyzerCI.ps1` reports ScriptAnalyzer findings, fix them before you ask for review
 - follow `.github/instructions/psscriptanalyzer.instructions.md` as the ScriptAnalyzer workflow source of truth; use direct `Invoke-ScriptAnalyzer` only for focused local checks that reuse the repo-approved settings
 - keep one externally called function per file and match the file name to that function; private files may keep extra related functions only as same-file top-level support helpers, and PowerShell functions must not declare nested functions inside their bodies
 - follow `.github/instructions/code-quality-matrix.instructions.md` for source/helper-script maintainability and `.github/instructions/testing-policy.instructions.md` for test design
 - keep `docs/KeepAChangelog/en-US/*.md` as valid PlatyPS command help by using `New-MarkdownCommandHelp`, `Update-MarkdownCommandHelp`, and `Test-MarkdownCommandHelp`
-- make every changed or generated text file end immediately after exactly one newline terminator with no blank spacer line at the bottom; use `pwsh -NoLogo -NoProfile -File ./scripts/build/Test-TextFileFormatting.ps1` for a focused check, and keep `tests/TextFileFormatting.Tests.ps1` green when Pester is enabled
-- do not exclude or suppress PSScriptAnalyzer rules
+- make every changed or generated text file end immediately after exactly one newline terminator with no blank spacer line at the bottom
+- do not exclude or suppress PSScriptAnalyzer rules; the only exception is `PSAvoidUsingWriteHost`, which the shared `powershell-ci` analyzer excludes by default; do not add exclusions or `SuppressMessageAttribute` suppressions for any other rule
 - do not hand-create module `.psm1` or module `.psd1` files in source
 - review `README.md`, `CHANGELOG.md`, and `RELEASE_NOTE.md` when the workflow or public behavior changed
 - keep PowerShell cmdlet guidance, CLI guidance, and contributor guidance clearly separated
