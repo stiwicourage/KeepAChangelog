@@ -11,8 +11,8 @@ Before opening a pull request:
 - when you add a new public function, create its matching help file in the same change
 - use Nova commands and `project.json` for build, test, package, and release behavior
 - keep PowerShell code, tests, and examples compatible with PowerShell 7.4, the version set in `project.json` `Manifest.PowerShellHostVersion`
-- run `./run.ps1` for the full local quality loop: it runs `Invoke-NovaBuild`, then `./scripts/build/Invoke-ScriptAnalyzerCI.ps1`, then `Test-NovaBuild` against the built module
-- use `Test-NovaBuild` as the project test entrypoint; do not validate with direct `Invoke-Pester`
+- run `./run.ps1` for the full local quality loop: it runs `Invoke-NovaBuild`, then `./scripts/build/Invoke-ScriptAnalyzerCI.ps1`, then `Invoke-NovaTest` for the unit tests and coverage, then `Test-NovaBuild` for build-validation integration tests
+- use `Invoke-NovaTest` for unit tests and `Test-NovaBuild` for `*.Integration.Tests.ps1` build-validation tests; do not validate with direct `Invoke-Pester`
 - if the repository quality loop or `Invoke-ScriptAnalyzerCI.ps1` reports ScriptAnalyzer findings, fix them before you ask for review
 - follow `.github/instructions/psscriptanalyzer.instructions.md` as the ScriptAnalyzer workflow source of truth; use direct `Invoke-ScriptAnalyzer` only for focused local checks that reuse the repo-approved settings
 - keep one externally called function per file and match the file name to that function; private files may keep extra related functions only as same-file top-level support helpers, and PowerShell functions must not declare nested functions inside their bodies

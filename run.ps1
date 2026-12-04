@@ -11,4 +11,5 @@ Invoke-NovaBuild
 Get-Module $projectName -All | Remove-Module -Force -ErrorAction SilentlyContinue
 Import-Module $distManifestPath -Force
 
+Invoke-NovaTest
 Test-NovaBuild

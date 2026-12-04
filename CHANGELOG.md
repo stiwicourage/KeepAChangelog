@@ -9,12 +9,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Added
 
 - Documented in `README.md` how maintainers withdraw a faulty release: unlist the version on the PowerShell Gallery, mark the GitHub release and the `CHANGELOG.md` and `RELEASE_NOTE.md` headings as `[YANKED]`, and ship the fix as a new version.
-- No public API or workflow changes in this release. Internal maintenance only.
 
 ### Changed
 
 - Documented that prereleases are published only when a maintainer runs the `Publish Module` workflow manually on `develop`, and that Dependabot `powershell-ci` version bumps do not get changelog or release-note entries.
 - `run.ps1` is now tracked, so a fresh clone has the full local quality loop that `README.md` and `CONTRIBUTING.md` describe.
+- `run.ps1` now runs the Pester unit tests and the coverage check with `Invoke-NovaTest` before `Test-NovaBuild`, so the local quality loop runs the same tests as CI.
 - `README.md` now loads the Keep a Changelog logo from `docs/assets/images/keep-a-changelog-logo.svg` in this repository instead of an external CloudFront URL, and its tagline no longer carries a "™" mark that the Keep a Changelog 1.1.0 site does not use.
 
 ### Deprecated
@@ -29,6 +29,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Fixed `SECURITY.md` so it names KeepAChangelog instead of NovaModuleTools.
 - Fixed `CONTRIBUTING.md` so it no longer references text-formatting scripts and tests that do not exist, states that `PSAvoidUsingWriteHost` is the only excluded PSScriptAnalyzer rule, and names PowerShell 7.4 as the compatibility target.
 - Renamed `.github/prompts/markdown.promt.md` to `markdown.prompt.md`.
+- Fixed the build and test commands in `README.md` and `CONTRIBUTING.md`: `Invoke-NovaTest` (`nova test`) runs the unit tests, `Test-NovaBuild` (`nova test --build`) runs only build-validation integration tests, and the nonexistent `Test-NovaBuild -Build` parameter is no longer documented.
+- `README.md` release and rollback examples no longer name a specific version, so they stay correct after each release.
 
 ### Security
 
